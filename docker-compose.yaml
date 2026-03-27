@@ -1,0 +1,18 @@
+services:
+  smart-agent:
+    build: .
+    container_name: smart-agent
+    hostname: test-hostname
+    cap_add:
+      # Required for NVMe SMART data
+      - SYS_ADMIN
+    # required for mDNS auto discovery
+    # or you can use macvlan with home assistant
+    network_mode: host
+    environment:
+      # INTERVAL, TOKEN and PORT for service configuration
+      - INTERVAL=60s
+      - PORT=9099
+    devices:
+      - "/dev/nvme0n1:/dev/nvme0n1"
+    restart: unless-stopped
