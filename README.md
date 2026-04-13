@@ -1,6 +1,6 @@
 # Docker Smart Sniffer
 
-A lightweight, Dockerized agent for monitoring disk SMART data. This project automatically detects your system's physical disks (SATA/SAS and NVMe) and generates a tailored Docker Compose configuration with the minimum required security capabilities.
+A lightweight, Dockerized agent for monitoring disk SMART data based on [DAB-LABS/smart-sniffer](https://github.com/DAB-LABS/smart-sniffer), it will automatically detects your system's physical disks (SATA and NVMe) and generates a tailored Docker Compose configuration with the minimum required security capabilities. 
 
 ## Features
 
@@ -50,6 +50,6 @@ The following environment variables can be set during generation or modified dir
 
 1.  **Hardware Scanning**: `gen_service.sh` uses `lsblk` to find all physical disks.
 2.  **Capability Mapping**:
-	- If **SATA/SAS** disks are found, it adds `SYS_RAWIO`.
+	- If **SATA** disks are found, it adds `SYS_RAWIO`.
 	- If **NVMe** disks are found, it adds `SYS_ADMIN`.
 3.  **Binary Provisioning**: The `Dockerfile` uses `download.sh` to fetch the latest specialized `smart-agent` binary from [DAB-LABS/smart-sniffer](https://github.com/DAB-LABS/smart-sniffer).
